@@ -90,6 +90,7 @@
         <div class="nav-group">Analytics &amp; extensions</div>
         <a href="#verb-view">view</a>
         <a href="#verb-timeline">timeline</a>
+        <a href="#verb-cost-set">cost-set / cost-get</a>
         <a href="#verb-ext">ext</a>
         <div class="nav-group">Maintenance</div>
         <a href="#verb-ps">ps</a>
@@ -567,6 +568,13 @@ maestro settings set terminal.fontSize 14</code></pre>
           <h3>maestro timeline <span class="opt">[--from &lt;ms&gt;] [--to &lt;ms&gt;] [--stats]</span></h3>
           <p>Query the activity timeline for a time range (epoch-ms). <code>--stats</code> also returns per-day rollups: KPIs, model split, concurrency, the bottleneck breakdown, and leverage/parallelism.</p>
           <pre class="code-block"><code>maestro timeline --from 1721000000000 --stats</code></pre>
+        </div>
+
+        <div class="verb" id="verb-cost-set">
+          <h3>maestro cost-set &lt;target&gt; --usd &lt;n&gt; <span class="opt">[--add] [--source &lt;name&gt;] [--exact] [--at &lt;epoch-ms&gt;] [--model &lt;id&gt;] [--ref &lt;id&gt;]</span> &nbsp;·&nbsp; maestro cost-set &lt;target&gt; --json &lt;file|-&gt; &nbsp;·&nbsp; maestro cost-get &lt;target&gt; <span class="opt">[--json]</span></h3>
+          <p>Report a session's real spend in USD so cards, burn rate and the timeline show it instead of a token estimate. <code>--usd</code> sets the running total (the default); <code>--add</code> adds an increment instead, and <code>--ref</code> makes a re-sent increment a no-op. <code>--source</code> names the reporter (<code>a-z 0-9 . _ -</code>, up to 32 chars; default <code>cli</code>), <code>--exact</code> marks it as billed rather than estimated, <code>--at</code> backdates an increment (epoch ms, at most 400 days back), and <code>--model</code> tags it. <code>--json</code> reads <code>{costUsd?, samples?: [{t, usd, ref?, model?}], source?, exact?, currency?}</code> from a file or stdin (<code>-</code>), up to 64 KB and 500 samples; samples are added first, then <code>costUsd</code> sets the total. Only USD is accepted.</p>
+          <p><code>cost-get</code> reads it back as JSON: <code>usd</code>, <code>exact</code>, <code>source</code>, <code>asOf</code>, <code>pending</code> (spend seen but not yet priced), <code>estimateUsd</code> (the token estimate) and <code>reported</code>; <code>cost</code> is null when nothing was reported. Sessions routed through OpenRouter can skip all this: <code>maestro settings set cost.openrouter true</code> looks up the billed cost of every request automatically.</p>
+          <pre class="code-block"><code>my-billing-script | maestro cost-set "$MAESTRO_SESSION_ID" --json -</code></pre>
         </div>
 
         <div class="verb" id="verb-ext">

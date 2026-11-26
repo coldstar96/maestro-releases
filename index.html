@@ -231,7 +231,7 @@
       <div class="feature-text">
         <div class="feature-kicker">Analytics</div>
         <h2>See how much your fleet actually ships.</h2>
-        <p>Maestro logs every session's activity, so you get real numbers instead of a hunch. A GitHub-style heatmap shows a rolling year of work at a glance, and per-day and per-range dashboards break down agent work time, tokens, model split, and how many agents ran at once. A <strong>leverage ratio</strong> weighs agent work against your own active time, and a self-priced cost estimate puts a dollar figure on the run. A bottleneck view shows where the time actually went — waiting on you, blocked on usage limits, or grinding on the machine — with median and p90 figures for how long each agent sat waiting before you got to it.</p>
+        <p>Maestro logs every session's activity, so you get real numbers instead of a hunch. A GitHub-style heatmap shows a rolling year of work at a glance, and per-day and per-range dashboards break down agent work time, tokens, model split, and how many agents ran at once. A <strong>leverage ratio</strong> weighs agent work against your own active time, and a dollar figure goes on the run — a self-priced estimate by default, or the exact billed cost when you route through OpenRouter or report spend yourself with <code>maestro cost-set</code>. A bottleneck view shows where the time actually went — waiting on you, blocked on usage limits, or grinding on the machine — with median and p90 figures for how long each agent sat waiting before you got to it.</p>
       </div>
       <div class="feature-visual">
         <div class="mock-kpis">
@@ -338,7 +338,7 @@ maestro swap "$SID" --to codex              # switch the agent, keep the tab</co
   <section class="download" id="download">
     <div class="container">
       <h2>Get Maestro</h2>
-      <p class="req">macOS on Apple Silicon · v0.2.53</p>
+      <p class="req">macOS on Apple Silicon · v0.2.56</p>
       <pre class="code-block"><code>curl -fsSL https://maestroterminal.com/install.sh | sh</code></pre>
       <a class="btn btn-primary" href="https://github.com/coldstar96/maestro-releases/releases/latest/download/Maestro-arm64.dmg">Download Maestro-arm64.dmg</a>
       <p class="btn-note">Signed &amp; notarized — launches straight from the dmg, no Gatekeeper prompt, and auto-updates itself after that. <a href="https://github.com/coldstar96/maestro-releases/releases">all releases</a></p>
