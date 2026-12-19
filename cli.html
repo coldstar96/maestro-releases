@@ -70,7 +70,6 @@
         <a href="#verb-color">color</a>
         <a href="#verb-card">card</a>
         <a href="#verb-snooze">snooze</a>
-        <a href="#verb-hold">hold</a>
         <a href="#verb-job-set">job-set</a>
         <a href="#verb-state-set">state-set</a>
         <a href="#verb-pill-color">pill-color</a>
@@ -263,7 +262,7 @@ maestro zoom reset --view code-editor</code></pre>
           <ul class="flags">
             <li><code>show [--json]</code> prints zones, groups and views</li>
             <li><code>move &lt;view&gt; --to &lt;left|right|bottom|center[:&lt;i.j&gt;]|zone|panel|&lt;group id&gt;&gt;</code> docks a view; <code>split &lt;view&gt; --edge &lt;left|right|top|bottom&gt;</code> opens a new group. Terminals, web and editor tabs belong to a session and move only within its zone or panel; <code>--session &lt;target&gt;</code> picks the session that owns them (default: the calling session)</li>
-            <li><code>toggle &lt;zone&gt; [--off]</code>, <code>collapse &lt;view&gt; [--off]</code> folds a group to its header, <code>hide &lt;view&gt;</code> removes a view such as stash or onHold, <code>reset</code>, <code>preset &lt;default|terminals-bottom|sidebar-right&gt;</code></li>
+            <li><code>toggle &lt;zone&gt; [--off]</code>, <code>collapse &lt;view&gt; [--off]</code> folds a group to its header, <code>hide &lt;view&gt;</code> removes a view such as stash or snoozed, <code>reset</code>, <code>preset &lt;default|terminals-bottom|sidebar-right&gt;</code></li>
             <li><code>size &lt;zone&gt; &lt;px&gt;</code> or <code>size &lt;address|view&gt; &lt;a,b,...&gt;</code> sets zone and split sizes</li>
             <li><code>size &lt;view&gt; --width &lt;px&gt;</code> pins the column holding a view to a fixed width (60-8000); the terminal column takes the rest</li>
             <li><code>peek &lt;left|right|bottom&gt; [--off]</code> shows an auto-hidden zone as a floating overlay</li>
@@ -412,16 +411,11 @@ maestro unstash "$SID"</code></pre>
         </div>
 
         <div class="verb" id="verb-snooze">
-          <h3>maestro snooze &lt;target&gt; --for &lt;5m|15m|1h|3h|tomorrow|…&gt; <span class="opt">| --clear</span></h3>
-          <p>Quiet a session now and tuck it into the collapsed Snoozed section until the duration elapses, then mark it unread and notify so it draws attention again. <code>--for</code> accepts a compound duration (e.g. <code>90m</code>, <code>1h30m</code>, <code>2d</code>) or <code>tomorrow</code> (next 9am). <code>--clear</code> unsnoozes it immediately. Focusing a snoozed session does not wake it.</p>
-          <pre class="code-block"><code>maestro snooze "$SID" --for 1h30m</code></pre>
-        </div>
-
-        <div class="verb" id="verb-hold">
-          <h3>maestro hold &lt;target&gt; <span class="opt">[--clear]</span></h3>
-          <p>Put a session On hold. It appears in the <em>On hold</em> tab of the left dock in every sort mode and leaves the Cmd+1..9 and prev/next order. The session keeps running and still shows status and unread. It is released automatically when its agent starts working, asks a question or needs permission, or with <code>--clear</code>.</p>
-          <pre class="code-block"><code>maestro hold "$SID"
-maestro hold "$SID" --clear</code></pre>
+          <h3>maestro snooze &lt;target&gt; --for &lt;5m|15m|1h|3h|tomorrow|indefinite|…&gt; <span class="opt">| --clear</span></h3>
+          <p>Quiet a session now and move it into the Snoozed view of the dock, out of the session tree. It keeps running and stays focusable, and shows an unread dot but raises no banner while snoozed. When the duration elapses it is marked unread and posts a notification so it draws attention again. <code>--for</code> accepts a compound duration (e.g. <code>90m</code>, <code>1h30m</code>, <code>2d</code>), <code>tomorrow</code> (next 9am), or <code>indefinite</code>, which never wakes by itself. <code>--clear</code> unsnoozes it immediately. Focusing a snoozed session does not wake it.</p>
+          <pre class="code-block"><code>maestro snooze "$SID" --for 1h30m
+maestro snooze "$SID" --for indefinite
+maestro snooze "$SID" --clear</code></pre>
         </div>
 
         <div class="verb" id="verb-job-set">
@@ -489,7 +483,7 @@ maestro swap "$SID" --handoff-auto --to claude --include "focus on the retry log
             <li><code>--accounts keep</code> (default) keeps each session on its current config home; <code>auto</code> re-picks the account by the configured strategy for account-bound sessions</li>
             <li><code>--dry-run</code> reports what would happen without touching anything</li>
           </ul>
-          <p>Sleeping (dormant, archived, stashed, snoozed), exited and mid-login tabs and plain shells are skipped. Returns JSON <code>{restarted, continued, skipped, failed}</code>.</p>
+          <p>Sleeping (dormant, archived, stashed), exited and mid-login tabs and plain shells are skipped. Returns JSON <code>{restarted, continued, skipped, failed}</code>.</p>
           <pre class="code-block"><code>maestro restart-agents --all --dry-run
 maestro restart-agents "$SID"</code></pre>
         </div>
