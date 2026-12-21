@@ -183,7 +183,7 @@ pre.code-block code { background: none; border: none; padding: 0; font-size: inh
 
 /* CLI docs layout */
 .docs-layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding: 48px 0 96px; align-items: start; }
-.docs-nav { position: sticky; top: 76px; font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; }
+.docs-nav { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; }
 .docs-nav a { color: var(--muted); }
 .docs-nav a:hover { color: var(--text); text-decoration: none; }
 .docs-nav .nav-group { margin-top: 12px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subtle); }
@@ -235,6 +235,6 @@ pre.code-block code { background: none; border: none; padding: 0; font-size: inh
   .feature { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
   .feature--flip .feature-text { order: 0; }
   .docs-layout { grid-template-columns: 1fr; }
-  .docs-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+  .docs-nav { position: static; max-height: none; overflow: visible; flex-direction: row; flex-wrap: wrap; gap: 12px; }
   .docs-nav .nav-group { display: none; }
 }
