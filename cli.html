@@ -6,7 +6,7 @@
   <title>Maestro CLI — reference</title>
   <meta name="description" content="Maestro CLI reference: list, open, focus, send, wait, compact, swap, accounts, settings — one binary, one socket that drives the UI, your scripts, and the agents.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-  <link rel="stylesheet" href="assets/site.css?v=20261221b">
+  <link rel="stylesheet" href="assets/site.css?v=20261221c">
   <script src="assets/analytics.js" async></script>
   <script src="assets/copy.js" defer></script>
 </head>
@@ -38,11 +38,13 @@
         <a href="#verb-send-key">send-key</a>
         <a href="#verb-archive">archive</a>
         <a href="#verb-delete">delete</a>
+        <a href="#verb-search">search</a>
         <div class="nav-group">Orchestration</div>
         <a href="#verb-id">id</a>
         <a href="#verb-wait">wait</a>
         <a href="#verb-compact">compact</a>
         <a href="#verb-status-set">status-set</a>
+        <a href="#verb-signal">signal</a>
         <div class="nav-group">Layout &amp; windows</div>
         <a href="#verb-split">split</a>
         <a href="#verb-detach-pane">detach-pane</a>
@@ -51,6 +53,8 @@
         <a href="#verb-layout">layout</a>
         <a href="#verb-widget">widget</a>
         <a href="#verb-artifacts">artifacts</a>
+        <a href="#verb-changes">changes</a>
+        <a href="#verb-plan">plan</a>
         <a href="#verb-features">features</a>
         <a href="#verb-open-file">open-file</a>
         <a href="#verb-web-clear">web-clear</a>
@@ -74,11 +78,12 @@
         <a href="#verb-state-set">state-set</a>
         <a href="#verb-pill-color">pill-color</a>
         <a href="#verb-link">links</a>
+        <a href="#verb-warm">warm</a>
         <a href="#verb-card-theme">card (themes)</a>
         <div class="nav-group">Agents &amp; accounts</div>
         <a href="#verb-swap">swap</a>
         <a href="#verb-restart-agents">restart-agents</a>
-        <a href="#verb-agent-view">agent-view</a>
+        <a href="#verb-retry">retry</a>
         <a href="#verb-accounts">accounts</a>
         <div class="nav-group">Config &amp; lookup</div>
         <a href="#verb-settings">settings</a>
@@ -190,6 +195,17 @@ maestro parked "$SID" --flush    # let it all through now</code></pre>
           <pre class="code-block"><code>maestro delete "$SID" --force</code></pre>
         </div>
 
+        <div class="verb" id="verb-search">
+          <h3>maestro search &lt;words...&gt; <span class="opt">[--limit &lt;n&gt;] [--json]</span></h3>
+          <p>Search inside past agent conversations — every account and agent, in live, stashed, archived or closed sessions — for the words you give. Matches whole messages from you and the agent; a phrase match ranks above all-words. Plain output is two lines per hit: short id, title, shelf and date, then who said it and a snippet. Hits whose agent can no longer resume, or that predate a <code>/clear</code>, are marked. The session running the command is left out. ⌘P does the same when the query starts with a double quote.</p>
+          <ul class="flags">
+            <li><code>--limit &lt;n&gt;</code> caps the sessions listed (default 20)</li>
+            <li><code>--json</code> prints the structured result</li>
+          </ul>
+          <pre class="code-block"><code>maestro search "rate limit headers"
+maestro search flaky test --limit 5 --json</code></pre>
+        </div>
+
         <h2 id="verbs-orchestration">Orchestration</h2>
 
         <div class="verb" id="verb-id">
@@ -215,6 +231,14 @@ maestro focus "$SID"</code></pre>
           <h3>maestro status-set &lt;target&gt; &lt;status&gt; <span class="opt">[--reason &lt;text&gt;]</span></h3>
           <p>Manually override a session's status (e.g. <code>working</code>, <code>review</code>, <code>idle</code>). Mostly for scripting and testing.</p>
           <pre class="code-block"><code>maestro status-set "$SID" review --reason "needs review"</code></pre>
+        </div>
+
+        <div class="verb" id="verb-signal">
+          <h3>maestro signal <span class="opt">&lt;set &lt;name&gt;=&lt;value&gt;… | clear &lt;name&gt;… | clear --all | list&gt; [--session &lt;target&gt;]</span></h3>
+          <p>Per-session named values for automation: set <code>deploy=failed</code>, clear what is no longer true, list what is set. Widgets can show themselves only while a signal holds, and every change fires the <code>session.signal</code> hook event. Names are <code>a-z 0-9 _</code> (up to 64), values non-empty text up to 256 bytes, at most 32 per session. <code>--session</code> defaults to the calling session.</p>
+          <pre class="code-block"><code>maestro signal set deploy=failed
+maestro signal clear deploy
+maestro signal list --session "$SID"</code></pre>
         </div>
 
         <h2 id="verbs-layout">Layout &amp; windows</h2>
@@ -295,6 +319,29 @@ maestro widget show status</code></pre>
           </ul>
           <pre class="code-block"><code>maestro artifacts --kind image --kind video
 maestro artifacts pin "$SID" docs/design.md</code></pre>
+        </div>
+
+        <div class="verb" id="verb-changes">
+          <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;]</span></h3>
+          <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (untracked files included) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in — the same list the built-in Changes widget shows.</p>
+          <ul class="flags">
+            <li><code>--json</code> prints the structured report; add <code>--since &lt;rev&gt;</code> to get <code>{unchanged:true}</code> when nothing changed</li>
+            <li><code>diff</code> prints one file's patch, named by path or id</li>
+            <li><code>page</code> renders the diff as a rich page (commit messages, code/test counts, collapsible files, expandable context, Unified/Split) in the session's side panel and prints its path; <code>--commit</code> shows one commit</li>
+          </ul>
+          <pre class="code-block"><code>maestro changes
+maestro changes page "$SID" --scope uncommitted</code></pre>
+        </div>
+
+        <div class="verb" id="verb-plan">
+          <h3>maestro plan <span class="opt">[&lt;target&gt;] [--json] | plan enable</span></h3>
+          <p>Show the task list of the agent running in a session: how many tasks are done, then one row per task marked <code>[x]</code> done, <code>[&gt;]</code> in progress or <code>[ ]</code> pending — the same list the Plan widget shows. <code>&lt;target&gt;</code> defaults to this session. Works for agents started with task lists on; an agent opened before that needs a new tab.</p>
+          <ul class="flags">
+            <li><code>--json</code> prints the structured list; add <code>--since &lt;rev&gt;</code> to get <code>{unchanged:true}</code> when nothing changed</li>
+            <li><code>enable</code> turns on <code>agents.taskLists.enabled</code> so new agents keep a task list (follows the settings access policy)</li>
+          </ul>
+          <pre class="code-block"><code>maestro plan enable
+maestro plan "$SID"</code></pre>
         </div>
 
         <div class="verb" id="verb-features">
@@ -445,9 +492,23 @@ maestro job-set "$SID" release</code></pre>
             <li><code>link-list &lt;target&gt;</code> list the session's links (name → url)</li>
             <li><code>link-set &lt;target&gt; [&lt;name&gt; &lt;url&gt; …]</code> replace all links; no pairs clears them</li>
             <li><code>link-rm &lt;target&gt; &lt;name&gt;</code> remove the named link</li>
+            <li><code>link-auto &lt;target&gt; --source &lt;prompt|pr&gt; [--url &lt;url&gt;] [--name &lt;n&gt;] [--badge &lt;e&gt;] [--title &lt;t&gt;] [--remove]</code> add, update or remove an automatic link (pasted into a prompt, or the branch's PR); never touches links you added, and a link you removed stays removed</li>
           </ul>
           <pre class="code-block"><code>maestro link-add "$SID" preview https://pr-482.preview.app
 maestro link-add "$SID" ticket https://linear.app/x/ENG-482</code></pre>
+        </div>
+
+        <div class="verb" id="verb-warm">
+          <h3>maestro warm <span class="opt">[&lt;target&gt;] [--for &lt;4h|18:00&gt; | --until &lt;HH:MM&gt; | --off | --auto | --now] [--json]</span></h3>
+          <p>Keep a Claude session's prompt cache warm so its next message is fast and cheap. With no <code>&lt;target&gt;</code>, lists the sessions being kept warm; <code>&lt;target&gt;</code> alone holds it for the <code>cacheWarm.keep</code> default. It costs one small request per 50 minutes and never changes the transcript. A cache that has already expired is not revived: warming resumes after the next message.</p>
+          <ul class="flags">
+            <li><code>--for</code> / <code>--until</code> hold it for a duration (<code>4h</code>, <code>1h30m</code>) or until the next <code>HH:MM</code></li>
+            <li><code>--off</code> stops it and keeps automatic rules from re-warming it; <code>--auto</code> hands it back to the rules</li>
+            <li><code>--now</code> sends one warm-up request immediately; <code>--json</code> prints the structured state</li>
+            <li>automatic rules are the <code>cacheWarm.rules</code> setting</li>
+          </ul>
+          <pre class="code-block"><code>maestro warm "$SID" --until 18:00
+maestro settings set cacheWarm.rules '[{"keep":"4h","after":"14:00","max":3}]'</code></pre>
         </div>
 
         <div class="verb" id="verb-card-theme">
@@ -488,14 +549,12 @@ maestro swap "$SID" --handoff-auto --to claude --include "focus on the retry log
 maestro restart-agents "$SID"</code></pre>
         </div>
 
-        <div class="verb" id="verb-agent-view">
-          <h3>maestro agent-view &lt;target&gt; &lt;terminal|native&gt; <span class="opt">| --default &lt;terminal|native&gt;</span></h3>
-          <p>Show an agent session as the agent's own terminal UI or as maestro's native transcript view. Switching relaunches the agent under the same conversation.</p>
-          <ul class="flags">
-            <li><code>--default</code> sets what new sessions start with; the last per-session choice also becomes the default</li>
-          </ul>
-          <pre class="code-block"><code>maestro agent-view "$SID" native
-maestro agent-view --default terminal</code></pre>
+
+        <div class="verb" id="verb-retry">
+          <h3>maestro retry &lt;target&gt; <span class="opt">[--cancel]</span></h3>
+          <p>After a temporary API error the agent retries by itself — five tries, 15 s to 30 min apart, shown as a <code>retrying</code> status. <code>retry</code> sends continue now to a session that is waiting to retry or stopped in error; <code>--cancel</code> stops a pending retry and leaves the session paused.</p>
+          <pre class="code-block"><code>maestro retry "$SID"
+maestro retry "$SID" --cancel</code></pre>
         </div>
 
         <div class="verb" id="verb-accounts">

@@ -108,6 +108,7 @@ code { background: var(--surface); border: 1px solid var(--border); border-radiu
 .pill--done { background: #66bb6a; }
 .pill--paused { background: #ec407a; }
 .pill--limited { background: #ef5350; }
+.pill--retrying { background: #ffca28; }
 .pill--login { background: #ff9800; }
 .pill--compacting { background: #42a5f5; }
 .pill--error { background: #ff1744; }

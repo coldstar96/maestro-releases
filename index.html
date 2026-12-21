@@ -6,7 +6,7 @@
   <title>Maestro — conduct a fleet of AI coding agents</title>
   <meta name="description" content="Maestro is a native macOS terminal multiplexer for orchestrating many AI coding agents in parallel — Claude Code, Codex, and ordinary shells.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-  <link rel="stylesheet" href="assets/site.css?v=20261221b">
+  <link rel="stylesheet" href="assets/site.css?v=20261221c">
   <script src="assets/analytics.js" async></script>
   <script src="assets/copy.js" defer></script>
 </head>
@@ -71,20 +71,20 @@
       <div class="feature-text">
         <div class="feature-kicker">Continuity</div>
         <h2>Quit without fear. It keeps going.</h2>
-        <p>Relaunch and everything is back: windows, the session tree, scrollback, and true Claude/Codex resume. Better still, agents carry on by themselves — with auto-continue, an interrupted session resumes <em>and keeps working</em> after a restart, no prompt needed. Even usage limits don't stop you: Maestro flags a rate-limited agent, counts down to its reset, and continues the instant your quota is back — so long-running work finishes while you're away. ⌘⇧T reopens closed tabs, and ⌘⇧W archives a session with its panes — reopen it and the split comes back. Closing a session or tab picks the next focus the way Chrome does. The terminal keeps up with WebGL rendering, ⌘F find, ⌘P palette, zoom in every view, split panes, and light/dark themes; after an update a What's New card lists what changed — signed, notarized, and self-updating.</p>
+        <p>Relaunch and everything is back: windows, the session tree, scrollback, and true Claude/Codex resume. Better still, agents carry on by themselves — with auto-continue, an interrupted session resumes <em>and keeps working</em> after a restart, no prompt needed. Even usage limits don't stop you: Maestro flags a rate-limited agent, counts down to its reset, and continues the instant your quota is back — so long-running work finishes while you're away. A temporary API error doesn't stop it either: the card shows <code>retrying</code> and the agent continues by itself, backing off from 15 seconds to 30 minutes over five tries. Close a tab by mistake and a 10-second undo badge brings it back with ⌘Z; ⌘⇧T reopens closed tabs, and ⌘⇧W archives a session with its panes — reopen it and the split comes back. Close a session and focus returns to the one you used last — or, if you prefer, the one beside it. The terminal keeps up with WebGL rendering, ⌘F find, ⌘P palette, zoom in every view, split panes, and light/dark themes; after an update a What's New card lists what changed — signed, notarized, and self-updating.</p>
       </div>
       <div class="feature-visual">
         <div class="mock-card">
           <div class="mock-card-main"><div class="name">refactor billing</div><div class="mock-sub" style="color:var(--limited)">rate limit · resumes in 2:14:00</div></div>
-          <div class="mock-card-side"><span class="pill pill--limited"><span class="pill-status">limited</span><span class="pill-time">2:14:00</span></span><span class="mock-meta">opus 4.8 · 71k</span></div>
+          <div class="mock-card-side"><span class="pill pill--limited"><span class="pill-status">limited</span><span class="pill-time">2h 14m</span></span><span class="mock-meta">opus 4.8 · 71k</span></div>
         </div>
         <div class="mock-card" style="margin-top:8px;">
           <div class="mock-card-main"><div class="name">migrate schema</div><div class="mock-sub">claude · master · paused</div></div>
-          <div class="mock-card-side"><span class="pill pill--paused"><span class="pill-status">paused</span><span class="pill-time">1:20</span></span><span class="mock-meta">sonnet 5 · 38k</span></div>
+          <div class="mock-card-side"><span class="pill pill--paused"><span class="pill-status">paused</span><span class="pill-time">1m</span></span><span class="mock-meta">sonnet 5 · 38k</span></div>
         </div>
         <div class="mock-card" style="margin-top:8px;">
           <div class="mock-card-main"><div class="name">write integration tests</div><div class="mock-sub">codex · master · working</div></div>
-          <div class="mock-card-side"><span class="pill pill--working"><span class="pill-status">working</span><span class="pill-time">0:12</span></span><span class="mock-meta">gpt-5 · 22k</span></div>
+          <div class="mock-card-side"><span class="pill pill--working"><span class="pill-status">working</span><span class="pill-time">12s</span></span><span class="mock-meta">gpt-5 · 22k</span></div>
         </div>
         <div style="margin-top:14px;color:var(--subtle);font-size:12px;">↩ auto-continues on restart &amp; at limit reset</div>
       </div>
@@ -110,24 +110,24 @@
       <div class="feature-text">
         <div class="feature-kicker">Situational awareness</div>
         <h2>Every agent, one glance.</h2>
-        <p>Projects group sessions into a lineage tree of status cards, each with a live timer — and every state has a color, so one glance at a card's pill tells you exactly what an agent is doing and whether it needs you. When an agent needs an answer (prompt) or has work ready to check (review), the card flips state, an unread dot lights up, a live terminal popup appears, and a native macOS notification takes you straight to the right tab. Cards show the model and context size at a glance, plus job and state badges you name yourself — call the work whatever it actually is, and each name keeps its own stable color — and any links you pin to a card, like a branch, a ticket, or a preview URL. Lost track of one? Quick-open finds a session by name, model, account, status, job, state, link, or agent kind.</p>
+        <p>Projects group sessions into a lineage tree of status cards, each with a live timer — and every state has a color, so one glance at a card's pill tells you exactly what an agent is doing and whether it needs you. When an agent needs an answer (prompt) or has work ready to check (review), the card flips state, an unread dot lights up, a live terminal popup appears, and a native macOS notification takes you straight to the right tab. Cards show the model and context size at a glance, plus job and state badges you name yourself — call the work whatever it actually is, and each name keeps its own stable color — and any links you pin to a card, like a branch, a ticket, or a preview URL — links you paste into a prompt pin themselves, and your branch's pull request shows up with its status. A Claude card counts down to when its prompt cache expires and warns you before it does: click the time to keep it warm for a few hours, or set rules that warm idle sessions automatically, at one small request every 50 minutes. Lost track of one? Quick-open finds a session by name, model, account, status, job, state, link, or agent kind — or by what was said in its conversation, across live, stashed, archived and closed sessions.</p>
       </div>
       <div class="feature-visual">
         <div class="mock-card mock-card--selected">
           <div class="mock-card-main"><div class="name">fix flaky ci test</div><div class="mock-sub">claude · master · working</div></div>
-          <div class="mock-card-side"><span class="pill pill--working"><span class="pill-status">working</span><span class="pill-time">2:14</span></span><span class="mock-meta">opus 4.8 · 82k</span></div>
+          <div class="mock-card-side"><span class="pill pill--working"><span class="pill-status">working</span><span class="pill-time">14m</span></span><span class="mock-meta">opus 4.8 · 82k</span></div>
         </div>
         <div class="mock-card" style="margin-top:8px;">
           <div class="mock-card-main"><div class="name">refactor auth</div><div class="mock-sub" style="color:var(--prompt)">Approve the schema migration?</div></div>
-          <div class="mock-card-side"><span class="pill pill--prompt"><span class="pill-status">prompt</span><span class="pill-time">0:47</span></span><span class="mock-meta">opus 4.8 · 61k</span></div>
+          <div class="mock-card-side"><span class="pill pill--prompt"><span class="pill-status">prompt</span><span class="pill-time">47s</span></span><span class="mock-meta">opus 4.8 · 61k</span></div>
         </div>
         <div class="mock-card" style="margin-top:8px;">
           <div class="mock-card-main"><div class="name">migration plan</div><div class="mock-sub" style="color:var(--review)">Ready for you to review</div></div>
-          <div class="mock-card-side"><span class="pill pill--review"><span class="pill-status">review</span><span class="pill-time">1:05</span></span><span class="mock-meta">sonnet 5 · 44k</span></div>
+          <div class="mock-card-side"><span class="pill pill--review"><span class="pill-status">review</span><span class="pill-time">1m</span></span><span class="mock-meta">sonnet 5 · 44k</span></div>
         </div>
         <div class="mock-card" style="margin-top:8px;">
           <div class="mock-card-main"><div class="name">docs sweep</div><div class="mock-sub" style="color:var(--done)">Finished its turn</div></div>
-          <div class="mock-card-side"><span class="pill pill--done"><span class="pill-status">done</span><span class="pill-time">0:32</span></span><span class="mock-meta">gpt-5 · 18k</span></div>
+          <div class="mock-card-side"><span class="pill pill--done"><span class="pill-status">done</span><span class="pill-time">32s</span></span><span class="mock-meta">gpt-5 · 18k</span></div>
         </div>
       </div>
       <div class="legend-strip">
@@ -139,6 +139,7 @@
         <div class="legend-chip"><span class="pill pill--done">done</span><span class="meaning">finished its turn</span></div>
         <div class="legend-chip"><span class="pill pill--paused">paused</span><span class="meaning">interrupted — resumes on demand</span></div>
         <div class="legend-chip"><span class="pill pill--limited">limited</span><span class="meaning">usage limit; counting down</span></div>
+        <div class="legend-chip"><span class="pill pill--retrying">retrying</span><span class="meaning">API hiccup; trying again</span></div>
         <div class="legend-chip"><span class="pill pill--error">error</span><span class="meaning">the run failed — take a look</span></div>
         <div class="legend-chip"><span class="pill pill--login">login</span><span class="meaning">needs you to sign in</span></div>
         <div class="legend-chip"><span class="pill pill--idle">idle</span><span class="meaning">quiet — nothing running</span></div>
@@ -191,7 +192,7 @@
       <div class="feature-text">
         <div class="feature-kicker">Built-in editor</div>
         <h2>Read and edit right beside the agent.</h2>
-        <p>Every session carries a side panel with its own tabs, so you can open a file in a built-in editor without leaving Maestro. Click a path in the terminal or hit <code>⌘P</code> to jump straight to it. It reads like an editor should: <code>⌘</code>-click a symbol or an import to jump to its definition, and <code>⌘[</code> / <code>⌘]</code> walk back and forward through everywhere you've been. A dirty-diff gutter marks exactly what changed since the last commit — click any hunk to peek the original — and the same edit markers ride along in the scrollbar overview ruler and the minimap, so every change an agent made is one glance (and one click) away. Markdown opens with a live reading preview and <code>⌘F</code> find; images and editable SVGs get a zoom/pan viewer; extensions can even contribute editors of their own. <code>⌘⇧T</code> reopens the last tab you closed, panel tabs included. Open several web previews as tabs, drag tabs to reorder them Chrome-style, or pin a <strong>Widgets</strong> board of live, agent-authored HTML cards you drag, drop and resize — any widget can also open as its own dock tab. The built-in <strong>Artifacts</strong> widget lists everything an agent produced — links it mentioned or you pasted into a prompt, files it wrote or edited, images, video and audio — with inline previews, pins, one-click copy, type filters and search; long links truncate in the middle so the PR number stays visible. Each row's ⋯ menu copies the path, opens it in Finder, or opens it with another app. Arrow through the list and a preview tab follows. And the whole window is a dock: drag the session tree, terminals and panel tabs into left, right and bottom zones or split the center, VS Code-style. Resize or maximize the window and every pane scales in proportion while the session tree keeps its width; hold <code>⌥</code> and move the mouse to grow just the view under the cursor, even in full screen.</p>
+        <p>Every session carries a side panel with its own tabs, so you can open a file in a built-in editor without leaving Maestro. Click a path in the terminal or hit <code>⌘P</code> to jump straight to it. It reads like an editor should: <code>⌘</code>-click a symbol or an import to jump to its definition, and <code>⌘[</code> / <code>⌘]</code> walk back and forward through everywhere you've been. A dirty-diff gutter marks exactly what changed since the last commit — click any hunk to peek the original — and the same edit markers ride along in the scrollbar overview ruler and the minimap, so every change an agent made is one glance (and one click) away. Markdown opens with a live reading preview and <code>⌘F</code> find; images and editable SVGs get a zoom/pan viewer; extensions can even contribute editors of their own. <code>⌘⇧T</code> reopens the last tab you closed, panel tabs included. Open several web previews as tabs, drag tabs to reorder them Chrome-style, or pin a <strong>Widgets</strong> board of live, agent-authored HTML cards you drag, drop and resize — any widget can also open as its own dock tab. The built-in <strong>Artifacts</strong> widget lists everything an agent produced — links it mentioned or you pasted into a prompt, files it wrote or edited, images, video and audio — with inline previews, pins, one-click copy, type filters and search; long links truncate in the middle so the PR number stays visible. Each row's ⋯ menu copies the path, opens it in Finder, or opens it with another app. Arrow through the list and a preview tab follows. The <strong>Changes</strong> widget lists every file a session's branch touched with line counts, and any diff opens as a rich diff page — commit messages, code and test counts, collapsible files, unified or split, moved and copied code marked — where clicking a commit narrows it to just that commit; <code>⌘</code>-click a commit hash in the terminal to open it the same way. The <strong>PR &amp; CI</strong> widget appears when the branch has an open pull request, with its checks and unresolved review comments, and hands failures straight to the agent; the <strong>Plan</strong> widget follows the agent's live task list. And the whole window is a dock: drag the session tree, terminals and panel tabs into left, right and bottom zones or split the center, VS Code-style. Resize or maximize the window and every pane scales in proportion while the session tree keeps its width; hold <code>⌥</code> and move the mouse to grow just the view under the cursor, even in full screen.</p>
       </div>
       <div class="feature-visual">
         <div class="mock-editor">
@@ -338,7 +339,7 @@ maestro swap "$SID" --to codex              # switch the agent, keep the tab</co
   <section class="download" id="download">
     <div class="container">
       <h2>Get Maestro</h2>
-      <p class="req">macOS on Apple Silicon · v0.2.57</p>
+      <p class="req">macOS on Apple Silicon · v0.2.59</p>
       <pre class="code-block"><code>curl -fsSL https://maestroterminal.com/install.sh | sh</code></pre>
       <a class="btn btn-primary" href="https://github.com/coldstar96/maestro-releases/releases/latest/download/Maestro-arm64.dmg">Download Maestro-arm64.dmg</a>
       <p class="btn-note">Signed &amp; notarized — launches straight from the dmg, no Gatekeeper prompt, and auto-updates itself after that. <a href="https://github.com/coldstar96/maestro-releases/releases">all releases</a></p>
