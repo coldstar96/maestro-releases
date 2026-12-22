@@ -322,15 +322,20 @@ maestro artifacts pin "$SID" docs/design.md</code></pre>
         </div>
 
         <div class="verb" id="verb-changes">
-          <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;]</span></h3>
-          <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (new untracked files only if the agent wrote or edited them) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in — the same list the built-in Changes widget shows.</p>
+          <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes checkout [&lt;target&gt;] &lt;branch|path|auto&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;] [--collapse &lt;glob&gt;]... [--pr|--no-pr]</span></h3>
+          <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (new untracked files only if the agent wrote or edited them) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in, or one created during the conversation that its shell commands name — the same list the built-in Changes widget shows.</p>
           <ul class="flags">
             <li><code>--json</code> prints the structured report; add <code>--since &lt;rev&gt;</code> to get <code>{unchanged:true}</code> when nothing changed</li>
             <li><code>diff</code> prints one file's patch, named by path or id</li>
+            <li><code>checkout</code> picks which checkout is shown, by branch, folder name or absolute path; the pick also applies to the list, diff and page, and lasts until <code>auto</code> (follow the newest work), the worktree is removed or Maestro restarts</li>
             <li><code>page</code> renders the diff as a rich page (commit messages, code/test counts, collapsible files, expandable context, Unified/Split) in the session's side panel and prints its path; <code>--commit</code> shows one commit</li>
+            <li><code>--collapse &lt;glob&gt;</code> (repeatable) starts matching files collapsed, in addition to test files; a glob without <code>/</code> matches the file name in any folder</li>
+            <li><code>--no-pr</code> skips the GitHub lookup, so the page has no pull request or commit links; <code>--pr</code>, the default, includes them</li>
           </ul>
           <pre class="code-block"><code>maestro changes
-maestro changes page "$SID" --scope uncommitted</code></pre>
+maestro changes page "$SID" --scope uncommitted
+maestro changes checkout "$SID" auto
+maestro changes page --collapse '*.lock' --no-pr</code></pre>
         </div>
 
         <div class="verb" id="verb-plan">
