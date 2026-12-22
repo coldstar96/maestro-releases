@@ -323,7 +323,7 @@ maestro artifacts pin "$SID" docs/design.md</code></pre>
 
         <div class="verb" id="verb-changes">
           <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;]</span></h3>
-          <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (untracked files included) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in — the same list the built-in Changes widget shows.</p>
+          <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (new untracked files only if the agent wrote or edited them) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in — the same list the built-in Changes widget shows.</p>
           <ul class="flags">
             <li><code>--json</code> prints the structured report; add <code>--since &lt;rev&gt;</code> to get <code>{unchanged:true}</code> when nothing changed</li>
             <li><code>diff</code> prints one file's patch, named by path or id</li>
@@ -499,12 +499,13 @@ maestro link-add "$SID" ticket https://linear.app/x/ENG-482</code></pre>
         </div>
 
         <div class="verb" id="verb-warm">
-          <h3>maestro warm <span class="opt">[&lt;target&gt;] [--for &lt;4h|18:00&gt; | --until &lt;HH:MM&gt; | --off | --auto | --now] [--json]</span></h3>
+          <h3>maestro warm <span class="opt">[&lt;target&gt;] [--for &lt;4h|18:00&gt; | --until &lt;HH:MM&gt; | --off | --auto | --now] [--source &lt;name&gt;] [--json]</span></h3>
           <p>Keep a Claude session's prompt cache warm so its next message is fast and cheap. With no <code>&lt;target&gt;</code>, lists the sessions being kept warm; <code>&lt;target&gt;</code> alone holds it for the <code>cacheWarm.keep</code> default. It costs one small request per 50 minutes and never changes the transcript. A cache that has already expired is not revived: warming resumes after the next message.</p>
           <ul class="flags">
-            <li><code>--for</code> / <code>--until</code> hold it for a duration (<code>4h</code>, <code>1h30m</code>) or until the next <code>HH:MM</code></li>
+            <li><code>--for</code> / <code>--until</code> hold it for a duration (<code>4h</code>, <code>1h30m</code>) or until the next <code>HH:MM</code>, counted from when you set it — new messages do not extend it</li>
             <li><code>--off</code> stops it and keeps automatic rules from re-warming it; <code>--auto</code> hands it back to the rules</li>
-            <li><code>--now</code> sends one warm-up request immediately; <code>--json</code> prints the structured state</li>
+            <li><code>--now</code> sends one warm-up request immediately; <code>--json</code> prints the structured state, with the tokens read and written and the error text when a warm-up fails</li>
+            <li><code>--source &lt;name&gt;</code> holds or releases one named source, so scripts do not cancel each other: the session stays warm while any source is armed, and <code>--off</code> without it stops everything</li>
             <li>automatic rules are the <code>cacheWarm.rules</code> setting</li>
           </ul>
           <pre class="code-block"><code>maestro warm "$SID" --until 18:00
