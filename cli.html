@@ -88,6 +88,7 @@
         <div class="nav-group">Config &amp; lookup</div>
         <a href="#verb-settings">settings</a>
         <a href="#verb-commands">commands</a>
+        <a href="#verb-setup">setup</a>
         <a href="#verb-keybind">keybind</a>
         <a href="#verb-docs">docs</a>
         <a href="#verb-help">help / launch</a>
@@ -322,20 +323,24 @@ maestro artifacts pin "$SID" docs/design.md</code></pre>
         </div>
 
         <div class="verb" id="verb-changes">
-          <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes checkout [&lt;target&gt;] &lt;branch|path|auto&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;] [--collapse &lt;glob&gt;]... [--pr|--no-pr]</span></h3>
+          <h3>maestro changes <span class="opt">[&lt;target&gt;] [--json] | changes diff [&lt;target&gt;] &lt;path|id&gt; | changes checkout [&lt;target&gt;] &lt;branch|path|auto&gt; | changes page [&lt;target&gt;] [--scope all|uncommitted|committed] [--commit &lt;sha&gt;] [--branch &lt;name&gt;] [--repo &lt;dir&gt;] [--collapse &lt;glob&gt;]... [--pr|--no-pr] [--no-open]</span></h3>
           <p>List the files changed on a session's branch with added/removed line counts, split into uncommitted work (new untracked files only if the agent wrote or edited them) and commits since the branch left its base. <code>&lt;target&gt;</code> defaults to this session, and it follows the agent into a git worktree it edits in, or one created during the conversation that its shell commands name — the same list the built-in Changes widget shows.</p>
           <ul class="flags">
             <li><code>--json</code> prints the structured report; add <code>--since &lt;rev&gt;</code> to get <code>{unchanged:true}</code> when nothing changed</li>
             <li><code>diff</code> prints one file's patch, named by path or id</li>
             <li><code>checkout</code> picks which checkout is shown, by branch, folder name or absolute path; the pick also applies to the list, diff and page, and lasts until <code>auto</code> (follow the newest work), the worktree is removed or Maestro restarts</li>
             <li><code>page</code> renders the diff as a rich page (commit messages, code/test counts, collapsible files, expandable context, Unified/Split) in the session's side panel and prints its path; <code>--commit</code> shows one commit</li>
+            <li><code>--branch &lt;name&gt;</code> shows everything committed on a local or remote-tracking branch since it left its base, checked out or not, as one diff with its commit list (the tip commit when there is nothing since the base); not with <code>--commit</code> or <code>--scope</code></li>
+            <li><code>--repo &lt;dir&gt;</code> (an absolute path, with <code>--commit</code> or <code>--branch</code>) reads that repository instead of the session's checkout</li>
+            <li><code>--no-open</code> writes the page and prints its path without opening it</li>
             <li><code>--collapse &lt;glob&gt;</code> (repeatable) starts matching files collapsed, in addition to test files; a glob without <code>/</code> matches the file name in any folder</li>
             <li><code>--no-pr</code> skips the GitHub lookup, so the page has no pull request or commit links; <code>--pr</code>, the default, includes them</li>
           </ul>
           <pre class="code-block"><code>maestro changes
 maestro changes page "$SID" --scope uncommitted
 maestro changes checkout "$SID" auto
-maestro changes page --collapse '*.lock' --no-pr</code></pre>
+maestro changes page --collapse '*.lock' --no-pr
+maestro changes page --branch feature/login</code></pre>
         </div>
 
         <div class="verb" id="verb-plan">
@@ -472,7 +477,7 @@ maestro snooze "$SID" --clear</code></pre>
 
         <div class="verb" id="verb-job-set">
           <h3>maestro job-set &lt;target&gt; &lt;name&gt; <span class="opt">| --clear</span></h3>
-          <p>Label what a session is working on. The name is free text — call it whatever the work actually is — and shows as a pill on the card, coloured by a stable hash of the name, so the same job always looks the same. Nothing is inferred: jobs and states are only ever set by you (or an agent on your behalf). <code>--clear</code> removes the label.</p>
+          <p>Label what a session is working on. The name is free text — call it whatever the work actually is — and shows as a pill on the card, coloured by a stable hash of the name, so the same job always looks the same. New Claude and Codex sessions set their own job and state as they work; turn that off with <code>maestro settings set agents.jobState.enabled false</code>. <code>--clear</code> removes the label.</p>
           <pre class="code-block"><code>maestro job-set "$SID" code
 maestro job-set "$SID" release</code></pre>
         </div>
@@ -595,6 +600,18 @@ maestro settings set terminal.fontSize 14</code></pre>
           <h3>maestro commands <span class="opt">[--search &lt;q&gt;]</span></h3>
           <p>List every maestro command and its current keyboard shortcut(s). Writes the catalog (id, title, category, description, shortcuts) to a file and prints its path — same pattern as <code>settings list</code>. <code>--search</code> narrows by id/title/category substring.</p>
           <pre class="code-block"><code>maestro commands --search split</code></pre>
+        </div>
+
+        <div class="verb" id="verb-setup">
+          <h3>maestro setup <span class="opt">[--agent &lt;kind&gt;] | setup guide | setup apply &lt;step&gt; &lt;choice&gt;</span></h3>
+          <p>Guided setup. Alone, opens an agent session that asks how you like to work, one question at a time, and sets Maestro up as you answer; a session already running it is focused instead.</p>
+          <ul class="flags">
+            <li><code>--agent &lt;kind&gt;</code> picks which agent runs it</li>
+            <li><code>guide</code> prints the steps that agent follows, with the current choices</li>
+            <li><code>apply &lt;step&gt; &lt;choice&gt;</code> sets one listed choice</li>
+          </ul>
+          <pre class="code-block"><code>maestro setup
+maestro setup --agent codex</code></pre>
         </div>
 
         <div class="verb" id="verb-keybind">
